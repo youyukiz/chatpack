@@ -1,0 +1,4 @@
+# 把 dsh-chatpack 插件挂进 profile 的层栈（dsh plugin add 时自动应用）。
+- insert:
+    - id: dsh-chatpack
+      name: 'dsh-chatpack'

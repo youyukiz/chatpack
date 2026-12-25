@@ -1,0 +1,47 @@
+{
+  "name": "dsh-chatpack",
+  "version": "0.1.2",
+  "description": "ChatPack for DeepSeek Harness: add an 'Export chat pack' item to the sidebar session menu and write a Markdown + manifest + artifacts folder to a location you choose. 在 DSH 侧边栏会话菜单里加一项「导出对话包」，把会话与产物导出为 Markdown 对话包文件夹，可自选保存位置。",
+  "type": "module",
+  "license": "MIT",
+  "main": "host.js",
+  "exports": {
+    ".": "./host.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "host.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "chatpack",
+    "export",
+    "markdown"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

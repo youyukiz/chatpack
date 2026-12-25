@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "chatpack",
+  "description": "把豆包会话导出为 Agent 友好的 Markdown 对话包文件夹，可连同对话产物与附件一起保存；支持选择当前或历史会话、多选批量导出，并选择保存位置。用户要「导出对话 / 导出聊天记录 / 把会话交给其他 Agent 阅读」时使用。",
+  "extensions": {
+    "com.doubao": {
+      "displayName": {
+        "zh": "对话打包 ChatPack"
+      },
+      "displayDescription": {
+        "zh": "把豆包会话导出为 Markdown 对话包文件夹（YAML frontmatter + 用户/助手分节），可连同对话产物与附件一起保存；支持按标题选会话、多选批量导出，并选择保存位置。"
+      },
+      "icon": "./com.doubao/assets/icon.png"
+    }
+  }
+}
