@@ -9,6 +9,7 @@ import test from "node:test";
 import { buildChatPack } from "../lib/chatpack.js";
 import { extractConversation } from "../lib/extract.js";
 import { renderMarkdown } from "../lib/markdown.js";
+import { today } from "../lib/util.js";
 import { apply, isTrustedRequest } from "../host.js";
 
 const OFFSET = 8 * 60;
@@ -394,15 +395,16 @@ test("export 带 directory 时只把文件夹写进所选目录，重名自动�
     mkdirSync(out);
     const handlers = createHost({ snapshot: sampleSnapshot(artifact) });
     const path = "/dsh-chatpack/export";
+    const dirName = `开题_报告 讨论_${today(OFFSET)}`;
 
     let res = await invoke(handlers.get(path), { sessionId: "sess-001", directory: out });
     assert.equal(res.statusCode, 200);
     const data = JSON.parse(res.text);
     assert.equal(data.ok, true);
-    assert.equal(data.dir, join(out, "开题_报告 讨论_2026-12-25"));
+    assert.equal(data.dir, join(out, dirName));
     assert.equal("zip" in data, false);
     assert.equal("filename" in data, false);
-    assert.deepEqual(readdirSync(out), ["开题_报告 讨论_2026-12-25"]);
+    assert.deepEqual(readdirSync(out), [dirName]);
     assert.equal(existsSync(join(data.dir, "conversation.md")), true);
     assert.equal(existsSync(join(data.dir, "manifest.json")), true);
     assert.equal(existsSync(join(data.dir, "artifacts", "查新报告.docx")), true);
@@ -411,11 +413,8 @@ test("export 带 directory 时只把文件夹写进所选目录，重名自动�
     res = await invoke(handlers.get(path), { sessionId: "sess-001", directory: out });
     assert.equal(res.statusCode, 200);
     const second = JSON.parse(res.text);
-    assert.equal(second.dir, join(out, "开题_报告 讨论_2026-12-25_2"));
-    assert.deepEqual(readdirSync(out).sort(), [
-      "开题_报告 讨论_2026-12-25",
-      "开题_报告 讨论_2026-12-25_2",
-    ]);
+    assert.equal(second.dir, join(out, `${dirName}_2`));
+    assert.deepEqual(readdirSync(out).sort(), [dirName, `${dirName}_2`].sort());
 
     // 不带 directory 时不再走 zip 下载兜底，直接要求先选文件夹
     res = await invoke(handlers.get(path), { sessionId: "sess-001" });
